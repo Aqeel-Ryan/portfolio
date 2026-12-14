@@ -5,7 +5,7 @@ export const caseStudies = {
   'marketplace-intelligence': {
     title: 'Marketplace Intelligence Platform',
     subtitle: 'Agentic ETL Lakehouse',
-    period: 'Jan 2026 \u2013 Present',
+    period: 'Mar 2026 \u2013 Apr 2026',
     oneLiner:
       'An agentic ETL lakehouse that onboards any new data vertical with zero Python branching \u2014 ' +
       'agents read source schemas and emit declarative transforms.',
@@ -37,7 +37,7 @@ export const caseStudies = {
         heading: 'Enrichment Cascade',
         body: [
           'Engineered a 3-tier enrichment cascade for category assignment: S1 deterministic regex \u2192 S2 FAISS KNN over 10k+ product embeddings \u2192 S3 RAG-LLM with Claude Haiku, enforced by a hard safety invariant preventing AI inference on allergen/organic fields.',
-          'Built a 5-stage fuzzy deduplication system (blocking key \u2192 Redis cache \u2192 rapidfuzz token-sort scoring \u2192 UnionFind transitive clustering \u2192 canonical golden record selection by DQ score). Indexed 99,666 products live on GCP over 4 sources with composite per-row DQ scoring (completeness \u00d7 freshness \u00d7 ingredient richness), backed by 81.7% test coverage across 920 tests.',
+          'Built a 5-stage fuzzy deduplication system (blocking key \u2192 Redis cache \u2192 rapidfuzz token-sort scoring \u2192 UnionFind transitive clustering \u2192 canonical golden record selection by DQ score). Indexed 99,666 products live on GCP over 4 sources with composite per-row DQ scoring (completeness \u00d7 freshness \u00d7 ingredient richness); 926 of 938 tests pass, and the 11 failures are integration tests that need live Redis/Chroma services.',
         ],
       },
       {
@@ -50,7 +50,7 @@ export const caseStudies = {
       {
         heading: 'Observability',
         body:
-          'Built a RAG observability chatbot (ChromaDB + Claude Haiku) over pipeline run logs, with Isolation Forest anomaly detection on Prometheus metrics and a Grafana dashboard across 12 runtime gauges.',
+          'Built a RAG observability chatbot (ChromaDB + Claude Haiku) over pipeline run logs with a Grafana dashboard across 12 runtime gauges. Also built (not yet run at scale) an Isolation Forest anomaly detector over Prometheus run metrics and an LLM-as-judge retrieval evaluator (nDCG/MRR against Amazon ESCI).',
       },
       {
         heading: 'Outcome',
@@ -65,7 +65,7 @@ export const caseStudies = {
   'pe-due-diligence': {
     title: 'PE Due Diligence Platform',
     subtitle: 'Multi-Agent Agentic Intelligence',
-    period: 'Jan 2026 \u2013 Present',
+    period: 'Jan 2026 \u2013 Mar 2026',
     oneLiner:
       'A supervisor-routed multi-agent system that runs private-equity due diligence while keeping ' +
       'humans in control of high-stakes investment calls.',
@@ -163,76 +163,69 @@ export const caseStudies = {
   },
 
   'augment-compliance': {
-    title: 'Compliance-aaS Platform',
-    subtitle: 'Augment Systems LLC \u00b7 AI Solutions Engineer',
+    title: 'GRC Automation Suite & Tenant Remediation Platform',
+    subtitle: 'Augment Systems LLC \u00b7 AI Engineer Intern',
     period: 'May 2025 \u2013 Dec 2025',
     oneLiner:
-      'A production compliance platform that replaced a 6-month-to-2-year manual audit with live, ' +
-      'policy-as-code evaluation of Microsoft 365 tenants against CISA SCuBA baselines.',
-    role: 'AI Solutions Engineer (data layer, RAG, architecture)',
-    tech: ['Python', 'FastAPI', 'OPA / Rego', 'Microsoft Graph API', 'PowerShell (M365DSC)',
-      'Azure AI Foundry', 'ChromaDB', 'GPT-4o mini', 'MCP', 'Power BI'],
+      'Software that checks a Microsoft 365 tenant against CMMC, writes the audit documents, ' +
+      'answers questions about them, and fixes what fails \u2014 with a person approving every change.',
+    role: 'AI Engineer Intern',
+    tech: ['Python', 'FastAPI', 'OPA / Rego', 'Microsoft Graph API', 'React', 'Terraform',
+      'Maester', 'Entra ID', 'Azure Key Vault', 'ChromaDB', 'BM25', 'Ollama', 'Docker'],
     metrics: [
-      { value: '99', label: 'Rego policies across 6 M365 workloads' },
-      { value: '44', label: 'YAML-declared DAG workflow nodes' },
+      { value: '3', label: 'SMB client engagements' },
       { value: '33', label: 'Rego baselines across 11 Entra ID resource types' },
-      { value: '4', label: 'frameworks mapped (CMMC L2, NIST 800-171, ISO 27001, SCuBA)' },
-      { value: '60%', label: 'manual config-collection effort reduced' },
-      { value: '35%', label: 'RAG control-retrieval relevance gain' },
+      { value: '66 \u2192 66', label: 'failing checks fixed, all now passing' },
+      { value: '300+', label: 'compliance documents searchable by RAG' },
+      { value: '132', label: 'automated tests in CI (remediation platform)' },
     ],
     sections: [
       {
         heading: 'Problem',
         body:
-          'CMMC / ISO / NIST compliance assessment is a manual audit that takes consultants six ' +
-          'months to two years. The goal was a platform that evaluates a tenant\u2019s live ' +
-          'configuration continuously and maps findings to multiple frameworks at once.',
+          'Preparing a small business for a CMMC audit means checking every security setting in its ' +
+          'Microsoft 365 tenant, writing a System Security Plan and remediation plan, and fixing what ' +
+          'fails \u2014 largely by hand. The suite automates each of those steps.',
       },
       {
-        heading: 'Policy-as-code engine',
-        body:
-          'Compliance-aaS evaluates a Microsoft 365 tenant\u2019s live configuration against CISA SCuBA ' +
-          'secure baselines across all six M365 workloads using 99 Rego policies evaluated by an ' +
-          'OPA engine. Results map simultaneously to CMMC Level 2, NIST SP 800-171, ISO 27001, ' +
-          'NIST SP 800-53, and MITRE ATT&CK.',
-      },
-      {
-        heading: 'DAG Workflow Engine',
-        body:
-          'Designed a manifest-driven DAG workflow engine (44 YAML-declared nodes, 20+ handler classes) ' +
-          'that replaced per-resource hardcoded collection logic \u2014 enabling new product onboarding ' +
-          'through YAML manifests alone. Engineered 33 Rego evaluation baselines across 11 Entra ID ' +
-          'resource types producing structured pass/fail/manual audit evidence aligned to CISA SCuBA, ' +
-          'CMMC Level 2, and NIST SP 800-171.',
-      },
-      {
-        heading: 'Data collection layer',
+        heading: 'Tenant validator',
         body: [
-          'Architected a dual-track collection pipeline (TCM snapshot API + direct Microsoft Graph) with MSAL OAuth2 authentication, secret-redacted structured logging, and Docker Compose orchestration \u2014 reducing estimated audit preparation effort from months to under an hour.',
-          'Configured Azure AD app registrations with scoped permissions and certificate-based authentication for secure multi-tenant access. Automated extraction via PowerShell DSC (M365DSC) and Python REST APIs cut manual collection effort 60%.',
+          'A policy engine that pulls the tenant\u2019s live configuration through a DAG of Microsoft Graph API calls and evaluates it against CMMC baselines in a local review app. 44 declarative DAG nodes replaced per-resource hardcoded collection, so new resources onboard through YAML manifests alone.',
+          'Authored 33 Rego evaluation baselines across 11 Entra ID resource types, emitting structured pass / fail / manual audit evidence aligned to CISA SCuBA, CMMC Level 2 and NIST SP 800-171.',
         ],
       },
       {
-        heading: 'Multi-Strategy RAG',
-        body: [
-          'Designed a multi-strategy RAG system fusing ChromaDB dense retrieval (instruction-aware qwen3 embeddings with asymmetric query/document prefixes) and BM25Okapi sparse search via Reciprocal Rank Fusion (\u03b1=0.7), achieving precise retrieval across 300+ unstructured compliance documents.',
-          'Built a tool-calling LLM agent (OpenAI SDK \u2192 Ollama) with 4 purpose-built tools \u2014 hybrid_search, get_document, search_by_control, get_categories \u2014 enabling multi-step reasoning with automatic source citation and transparent tool-call logging.',
-          'Implemented a pluggable embedding provider factory (Ollama-hosted with instruction prefixes \u2194 in-process FastEmbed ONNX) and a multi-format ingestion pipeline (DOCX, PDF, XLSX, PPTX), containerized as 3 microservices with Docker Compose.',
-        ],
-      },
-      {
-        heading: 'AI assistance',
-        body: [
-          'Iterated through 3 RAG architectures for evaluating M365 tenant configurations against CMMC controls \u2014 evolving from naive LangChain + ChromaDB vector search to an Anthropic Claude-powered contextual RAG pipeline with LLM-generated summary embeddings, and finally to a Neo4j knowledge graph linking controls to config resources via relational context.',
-          'Built a hallucination-free documentation assistant: a full-stack GPT-4o mini chatbot integrated with the Microsoft Learn MCP Server, with LLM-analysed query decomposition and every response grounded in verifiable source links.',
-        ],
-      },
-      {
-        heading: 'Beyond the core',
+        heading: 'Document generator',
         body:
-          'Built an end-to-end asset management system on Azure Power Platform feeding interactive ' +
-          'Power BI dashboards, and produced the architecture diagrams (draw.io) presented to the ' +
-          'founding team (Ex-CTO / Ex-CPO) before each build phase.',
+          'Turns validator output into audit-ready artifacts \u2014 System Security Plan (SSP), POA&M, ' +
+          'control-family implementation write-ups with evidence, and company security policies and ' +
+          'procedures \u2014 cutting estimated audit-prep effort from months to under an hour.',
+      },
+      {
+        heading: 'Document lookup (RAG)',
+        body:
+          'A chatbot over the generated SSP that returns cited answers on how any control is ' +
+          'implemented: hybrid retrieval (ChromaDB dense + BM25 sparse, fused via Reciprocal Rank ' +
+          'Fusion) across 300+ compliance documents, with a 4-tool calling agent for multi-step ' +
+          'reasoning. Shipped as Dockerized microservices with a pluggable embedding provider ' +
+          '(Ollama or FastEmbed ONNX).',
+      },
+      {
+        heading: 'Tenant remediation platform',
+        body: [
+          'Fixes the misconfigurations a scan finds through reviewed, repeatable changes: each fix is proposed as a Terraform plan, reviewed as a before \u2192 after diff, approved, applied, then re-verified by re-running the mapped Maester tests.',
+          'Took the client tenant from 66 failing checks to all 66 passing on a 732-check Maester baseline: 55 fixed automatically through two Terraform stacks (tenant-wide settings and Conditional Access), the remaining 11 tracked as prerequisite-gated or manual tasks; every failure maps to one of 53 catalog fixes.',
+          'Lockout safeguards for Conditional Access: new policies start report-only, a guardrail refuses any plan that does not exclude the break-glass emergency-access group, and switching a policy on requires a 24-hour review window plus an impact check against recent sign-ins.',
+          'Every apply snapshots the prior settings for per-fix rollback; hourly drift checks flag edits made outside the platform, and reverts go back through approval.',
+        ],
+      },
+      {
+        heading: 'Platform',
+        body:
+          'FastAPI backend (35 endpoints, background job worker with streamed logs) and React UI ' +
+          '(14 pages); Entra ID sign-in with Viewer / Operator / Approver roles and separation of ' +
+          'duties (no one approves their own change), Azure Key Vault secrets, remote Terraform ' +
+          'state; 132 automated tests (100 API, 32 UI) in CI.',
       },
     ],
     links: [],

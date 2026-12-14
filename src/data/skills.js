@@ -9,19 +9,21 @@ export const skillGroups = [
   },
   {
     category: 'Cloud & Infrastructure',
-    skills: ['Azure (M365, Entra, Power Platform, AI Foundry)', 'AWS (S3, Bedrock)',
-      'GCP (BigQuery, GCS)', 'Snowflake', 'Docker', 'Docker Compose', 'Kafka', 'Airflow'],
+    skills: ['Azure (M365, Entra, Power Platform, AI Foundry)',
+      'AWS (CDK, Lambda, API Gateway, Kinesis, DynamoDB, SQS, ElastiCache, S3, Bedrock)',
+      'GCP (BigQuery, GCS, Cloud Run)', 'Snowflake', 'Terraform', 'Docker', 'Docker Compose',
+      'Kafka', 'Airflow'],
   },
   {
     category: 'Data Engineering',
     skills: ['Python (Pandas, NumPy, Scikit-learn)', 'FastAPI', 'Redis', 'ETL Pipeline Design',
-      'PowerShell (M365DSC, EntraExporter)', 'Microsoft Graph API', 'OPA / Rego',
+      'PowerShell (M365DSC, EntraExporter)', 'Microsoft Graph API', 'OPA / Rego', 'React',
       'MSAL OAuth2', 'Hypothesis Testing (pytest)'],
   },
   {
     category: 'Databases & Search',
-    skills: ['PostgreSQL', 'ChromaDB', 'FAISS', 'Pinecone', 'Neo4j', 'Elasticsearch',
-      'Snowflake Cortex', 'BigQuery'],
+    skills: ['PostgreSQL', 'ChromaDB', 'FAISS', 'Pinecone', 'Neo4j', 'Elasticsearch', 'OpenSearch',
+      'Redis', 'DynamoDB', 'Snowflake Cortex', 'BigQuery'],
   },
   {
     category: 'Visualization & Observability',
@@ -31,6 +33,10 @@ export const skillGroups = [
     category: 'Dev Practices',
     skills: ['Git', 'pytest', 'MLflow', 'REST APIs', 'Architecture Diagramming (draw.io)',
       'Technical Documentation'],
+  },
+  {
+    category: 'Compliance',
+    skills: ['CMMC Level 2', 'NIST SP 800-171', 'CISA SCuBA', 'Maester'],
   },
   {
     category: 'Certifications',

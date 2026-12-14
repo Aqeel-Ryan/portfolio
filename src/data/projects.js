@@ -2,8 +2,47 @@
 // Projects without a slug render as cards linking to GitHub only.
 export const projects = [
   {
+    title: 'ContractFetch \u2014 Federal Contract Opportunity Finder',
+    period: 'Oct 2026 \u2013 Dec 2026',
+    summary:
+      'An internal tool Augment Systems uses to find federal contracts: a local copy of SAM.gov\u2019s ' +
+      'public opportunity list (~70,000 contracts, refreshed daily) that a team can search, score ' +
+      '0\u2013100 for fit with written reasons, and track to a decision. An LLM turns a plain-language ' +
+      'company description into versioned scoring criteria for review, and the app shows the cost and ' +
+      'asks before spending any scoring credits. FastAPI + Postgres (30 endpoints), React UI, 170+ tests.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Docker Compose', 'LLMs (DeepSeek / OpenAI / Claude)'],
+    github: 'https://github.com/Aqeel-Ryan',
+    caseStudySlug: null,
+    featured: true,
+  },
+  {
+    title: 'Serverless Email Server \u2014 Kinesis Stream Processing + OpenSearch',
+    period: 'Nov 2026 \u2013 Dec 2026',
+    summary:
+      'The server side of an email system on AWS (course project, with a teammate): API Gateway \u2192 ' +
+      'Lambda \u2192 Kinesis \u2192 Lambda \u2192 DynamoDB, designed for event time with per-shard ' +
+      'watermarks and a separate folder for late mail. A replayed day produced a byte-identical ' +
+      'mailbox; a 5-minute run of 19,200 requests had 0 failures at p99 173 ms. Added OpenSearch ' +
+      'search and recommendations, rebuilt from the table on demand.',
+    tech: ['AWS CDK', 'Lambda', 'Kinesis', 'DynamoDB', 'SQS', 'OpenSearch', 'Python', 'pytest'],
+    github: 'https://github.com/Aqeel-Ryan',
+    caseStudySlug: null,
+  },
+  {
+    title: 'Virtual Waiting Room \u2014 Redis Queue for a Ticket Sale',
+    period: 'Oct 2026',
+    summary:
+      'A first-come-first-served waiting room on AWS (course project, with a teammate): a Redis INCR ' +
+      'counter hands out places and admission is paced at 10 per second. In a 1,520-fan load test it ' +
+      'served all 1,442 fans who joined with no errors and turned away all 78 bots, against 42% ' +
+      'refusals for the baseline without a waiting room.',
+    tech: ['AWS', 'ElastiCache Redis', 'Lambda', 'DynamoDB', 'Python', 'pytest'],
+    github: 'https://github.com/Aqeel-Ryan',
+    caseStudySlug: null,
+  },
+  {
     title: 'Marketplace Intelligence Platform \u2014 Agentic ETL Lakehouse',
-    period: 'Jan 2026 \u2013 Present',
+    period: 'Mar 2026 \u2013 Apr 2026',
     summary:
       'A 3-agent LangGraph pipeline (DeepSeek Orchestrator \u2192 optional Claude Sonnet Critic \u2192 DeepSeek Planner) ' +
       'that analyzes heterogeneous source schemas and emits declarative YAML transforms across ' +
@@ -19,7 +58,7 @@ export const projects = [
   },
   {
     title: 'PE Due Diligence Platform \u2014 Multi-Agent Agentic Intelligence',
-    period: 'Jan 2026 \u2013 Present',
+    period: 'Jan 2026 \u2013 Mar 2026',
     summary:
       'A LangGraph supervisor routing to 4 specialist agents (SEC Analyst, Scorer, Evidence Agent, ' +
       'Value Creation Agent) via a shared MCP stdio server (6 tools, 2 resources) backed by Snowflake, ' +

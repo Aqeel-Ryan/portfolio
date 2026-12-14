@@ -1,20 +1,20 @@
 // Single source of truth for identity + contact.
-// Fields marked TODO are placeholders — Aqeel, edit these.
 
 export const profile = {
   name: 'Aqeel Ryan',
-  title: 'AI Solutions Engineer',
+  title: 'AI Engineer',
   tagline:
-    'Designing and deploying end-to-end AI systems — from compliance automation ' +
-    'platforms and multi-agent pipelines to RAG architectures and LLM-powered search.',
+    'Building production RAG and multi-agent LLM systems, with a focus on security and ' +
+    'compliance automation.',
   bio: [
-    'AI Solutions Engineer with hands-on experience designing and deploying end-to-end ' +
-      'AI systems — from compliance automation platforms and multi-agent agentic pipelines ' +
-      'to multi-iteration RAG architectures and LLM-powered search.',
-    'Naturally drawn to system design: experienced at producing high-level architecture ' +
-      'diagrams, breaking down ambiguous technical problems, and translating business ' +
-      'requirements into extensible, scalable solutions. Strong foundation in Python, cloud ' +
-      'infrastructure (Azure, AWS, GCP), and the full AI application stack.',
+    'AI engineer who has built production RAG and multi-agent LLM systems. At a CMMC ' +
+      'compliance-automation startup I built a suite that automates SMB compliance: an OPA/Rego ' +
+      'tenant validator, an audit-document generator, and a RAG chatbot over the generated ' +
+      'evidence, used across 3 client engagements. I also built a Terraform remediation platform ' +
+      'that took a client tenant from 66 failing security checks to all 66 passing.',
+    'Beyond that, I have shipped agentic ETL lakehouses on GCP/BigQuery, multi-agent decision ' +
+      'platforms, and serverless stream-processing systems on AWS. Finishing an M.S. in ' +
+      'Information Systems at Northeastern University (December 2026).',
   ],
 
   email: 'aqeelryan@gmail.com',
@@ -22,15 +22,14 @@ export const profile = {
   github: 'https://github.com/Aqeel-Ryan',
   resumeUrl: '/resume.pdf',
 
-  // Recruiter-critical info — TODO: confirm/replace these values.
+  // Recruiter-critical info.
   location: 'Boston, MA',
-  remote: 'Open to remote / hybrid · Willing to relocate', // TODO
-  availability: 'Available May 2026 (on graduation)', // TODO
-  workAuth: 'F-1 student · STEM-OPT eligible', // TODO
+  remote: 'On-site, hybrid or remote · Willing to relocate anywhere in the US',
+  availability: 'Available February 2027 (graduating December 2026)',
+  workAuth: 'F-1 student · STEM-OPT eligible',
 
   coreSkills: [
-    'RAG Systems', 'Multi-Agent / LangGraph', 'LLM Engineering', 'Azure AI Foundry',
-    'AWS Bedrock', 'Snowflake', 'FastAPI', 'Python', 'Hybrid Search',
-    'LiteLLM', 'MCP Servers', 'LangChain', 'BigQuery',
+    'RAG Systems', 'Multi-Agent / LangGraph', 'LLM Engineering', 'MCP Servers', 'LiteLLM',
+    'Python', 'FastAPI', 'OPA / Rego', 'Terraform', 'BigQuery', 'Snowflake', 'AWS', 'CMMC / NIST 800-171',
   ],
 }
